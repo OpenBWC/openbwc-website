@@ -94,16 +94,6 @@ const mobileMenu = {
     this.menuBtn.setAttribute('aria-expanded', 'false');
   },
 
-  open() {
-    if (this.isOpen) return;
-    
-    this.isOpen = true;
-    this.menu.classList.add('active');
-    this.updateButton();
-    document.body.style.overflow = 'hidden';
-    this.menuBtn.setAttribute('aria-expanded', 'true');
-  },
-
   updateButton() {
     const icon = this.menuBtn.querySelector('svg');
     if (this.isOpen) {
@@ -241,9 +231,9 @@ const typedText = {
 };
 
 // Form Handling
-  const contactForm = {
+const contactForm = {
   init() {
-    const form = document.getElementById('my-form'); // Using the ID we added earlier
+    const form = document.getElementById('my-form');
     if (!form) return;
     
     form.addEventListener('submit', (e) => this.handleSubmit(e));
@@ -300,36 +290,6 @@ const typedText = {
     }
   }
 };
-// const contactForm = {
-//   init() {
-//     const form = document.querySelector('form');
-//     if (!form) return;
-    
-//     form.addEventListener('submit', (e) => this.handleSubmit(e));
-//   },
-
-//   async handleSubmit(e) {
-//     e.preventDefault();
-    
-//     const formData = new FormData(e.target);
-//     const data = Object.fromEntries(formData);
-    
-//     // Show loading state
-//     const submitBtn = e.target.querySelector('button[type="submit"]');
-//     const originalText = submitBtn.textContent;
-//     submitBtn.textContent = 'Sending...';
-//     submitBtn.disabled = true;
-    
-//     // Simulate form submission (replace with actual endpoint)
-//     setTimeout(() => {
-//       alert('Thank you for your message! We will get back to you soon.');
-//       e.target.reset();
-//       submitBtn.textContent = originalText;
-//       submitBtn.disabled = false;
-//     }, 1000);
-//   }
-// };
-
 
 // Smooth Scroll for Anchor Links
 const smoothScroll = {
@@ -380,19 +340,6 @@ const bwcAnimation = {
   }
 };
 
-// Performance Monitoring
-const performanceMonitor = {
-  init() {
-    // Log page load performance
-    window.addEventListener('load', () => {
-      const perfData = performance.getEntriesByType('navigation')[0];
-      if (perfData) {
-        console.log(`Page loaded in ${perfData.loadEventEnd - perfData.fetchStart}ms`);
-      }
-    });
-  }
-};
-
 // Initialize Everything
 document.addEventListener('DOMContentLoaded', () => {
   themeManager.init();
@@ -404,27 +351,4 @@ document.addEventListener('DOMContentLoaded', () => {
   contactForm.init();
   smoothScroll.init();
   bwcAnimation.init();
-  
-  // Performance monitoring in development
-  if (window.location.hostname === 'localhost') {
-    performanceMonitor.init();
-  }
 });
-
-// Handle window resize
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    // Close mobile menu on desktop
-    if (window.innerWidth > 768 && mobileMenu.isOpen) {
-      mobileMenu.close();
-    }
-  }, 250);
-});
-
-// Export for use in other scripts
-window.OpenBWC = {
-  theme: themeManager,
-  menu: mobileMenu
-};
